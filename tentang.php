@@ -213,7 +213,7 @@ include __DIR__ . "/includes/navbar.php";
           <span class="editorial-number">01</span>
           <div>
             <span>Pemimpin Umum</span>
-            <strong>Ahmad Nugroho</strong>
+            <strong>Adhi Nugroho</strong>
           </div>
         </div>
 

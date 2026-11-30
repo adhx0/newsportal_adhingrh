@@ -47,8 +47,8 @@ function prosesKomentar(PDO $db, int $artikelId): array
     if ($balasan) {
       $cek = $db->prepare(
         "SELECT 1 FROM komentar
-         WHERE id = :parent_id AND artikel_id = :artikel_id AND parent_id IS NULL
-         LIMIT 1"
+        WHERE id = :parent_id AND artikel_id = :artikel_id AND parent_id IS NULL
+        LIMIT 1"
       );
       $cek->execute([':parent_id' => $parentId, ':artikel_id' => $artikelId]);
 
@@ -59,7 +59,7 @@ function prosesKomentar(PDO $db, int $artikelId): array
 
     $db->prepare(
       "INSERT INTO komentar (artikel_id, parent_id, nama, email, komentar)
-       VALUES (:artikel_id, :parent_id, :nama, :email, :komentar)"
+      VALUES (:artikel_id, :parent_id, :nama, :email, :komentar)"
     )->execute([
       ':artikel_id' => $artikelId,
       ':parent_id'  => $parentId,
