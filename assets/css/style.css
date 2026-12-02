@@ -1996,8 +1996,8 @@ footer {
 }
 
 .dashboard-stats-admin {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 800px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1200px;
 }
 
 /* Dashboard welcome */
@@ -3145,226 +3145,225 @@ footer {
   }
 
   .dashboard-stats-admin {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     max-width: 100%;
+
+    .dashboard-stat-card {
+      padding: 18px;
+    }
+
+    /* Admin sidebar */
+
+    .admin-sidebar {
+      width: 210px;
+      padding: 20px 12px;
+    }
+
+    .sidebar-brand {
+      gap: 9px;
+      padding-left: 4px;
+    }
+
+    .sidebar-brand-text h3 {
+      font-size: 14px;
+    }
+
+    .sidebar-link,
+    .sidebar-logout {
+      gap: 9px;
+      padding: 11px 10px;
+    }
+
+    /* Admin tables and forms */
+
+    .admin-table-header {
+      padding: 17px;
+    }
+
+    .admin-data-table thead th,
+    .admin-data-table tbody td {
+      padding: 12px;
+    }
+
+    .admin-form-card-header,
+    .admin-form-card-body {
+      padding: 18px;
+    }
+
+    .admin-form-actions {
+      flex-wrap: wrap;
+    }
+
+    .article-summary-card {
+      max-width: 100%;
+    }
+
+    /* Calendar */
+
+    .dashboard-calendar-popup {
+      z-index: 1200;
+      width: min(300px, calc(100vw - 24px));
+    }
   }
 
-  .dashboard-stat-card {
-    padding: 18px;
+  /* ---------- 576px ---------- */
+
+  @media (max-width: 576px) {
+
+    .category-grid,
+    .news-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .category-card-content {
+      padding: 20px;
+    }
+
+    .news-grid .news-image {
+      height: 210px;
+    }
+
+    .category-search-button {
+      flex: 1;
+    }
+
+    .category-reset-search {
+      padding: 10px;
+    }
+
+    .comment-replies {
+      padding-left: 12px;
+      margin-left: 12px;
+    }
+
+    .comment-reply-form {
+      padding: 12px;
+      margin-left: 12px;
+    }
+
+    .comment-reply-info {
+      gap: 5px;
+    }
   }
 
-  /* Admin sidebar */
+  /* ---------- 520px ---------- */
 
-  .admin-sidebar {
-    width: 210px;
-    padding: 20px 12px;
+  @media (max-width: 520px) {
+    .dashboard-stats {
+      grid-template-columns: 1fr;
+    }
+
+    .admin-sidebar {
+      width: 75px;
+      padding: 20px 10px;
+    }
+
+    .sidebar-brand {
+      justify-content: center;
+      padding: 5px 0 25px;
+    }
+
+    .sidebar-brand-text,
+    .sidebar-label,
+    .sidebar-link span,
+    .sidebar-user-info,
+    .sidebar-logout span {
+      display: none;
+    }
+
+    .sidebar-link,
+    .sidebar-logout {
+      justify-content: center;
+      padding: 13px 5px;
+    }
+
+    .sidebar-link i,
+    .sidebar-logout i {
+      width: auto;
+      font-size: 19px;
+    }
+
+    .sidebar-user {
+      justify-content: center;
+    }
+
+    .admin-page-header {
+      gap: 15px;
+    }
+
+    .admin-primary-button {
+      width: 100%;
+    }
+
+    .user-summary-card {
+      width: 100%;
+    }
+
+    .admin-table-header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .admin-user-modal .modal-dialog {
+      margin: 12px;
+    }
+
+    .admin-user-modal .modal-body {
+      padding: 18px;
+    }
   }
 
-  .sidebar-brand {
-    gap: 9px;
-    padding-left: 4px;
+  /* ---------- 480px ---------- */
+
+  @media (max-width: 480px) {
+    .article-container {
+      padding: 17px;
+    }
+
+    .article-title {
+      font-size: 25px;
+    }
+
+    .article-meta {
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .comment-item {
+      gap: 10px;
+      padding: 15px;
+    }
+
+    .about-hero h1 {
+      font-size: 29px;
+    }
+
+    .about-hero p {
+      font-size: 14px;
+    }
+
+    .about-card {
+      padding: 20px;
+    }
+
+    .company-info-item {
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .company-info-item strong {
+      text-align: left;
+    }
+
+    .about-policy {
+      flex-direction: column;
+    }
+
+    .login-card {
+      padding: 28px 22px;
+    }
+
+    .login-heading h1 {
+      font-size: 23px;
+    }
   }
-
-  .sidebar-brand-text h3 {
-    font-size: 14px;
-  }
-
-  .sidebar-link,
-  .sidebar-logout {
-    gap: 9px;
-    padding: 11px 10px;
-  }
-
-  /* Admin tables and forms */
-
-  .admin-table-header {
-    padding: 17px;
-  }
-
-  .admin-data-table thead th,
-  .admin-data-table tbody td {
-    padding: 12px;
-  }
-
-  .admin-form-card-header,
-  .admin-form-card-body {
-    padding: 18px;
-  }
-
-  .admin-form-actions {
-    flex-wrap: wrap;
-  }
-
-  .article-summary-card {
-    max-width: 100%;
-  }
-
-  /* Calendar */
-
-  .dashboard-calendar-popup {
-    z-index: 1200;
-    width: min(300px, calc(100vw - 24px));
-  }
-}
-
-/* ---------- 576px ---------- */
-
-@media (max-width: 576px) {
-
-  .category-grid,
-  .news-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .category-card-content {
-    padding: 20px;
-  }
-
-  .news-grid .news-image {
-    height: 210px;
-  }
-
-  .category-search-button {
-    flex: 1;
-  }
-
-  .category-reset-search {
-    padding: 10px;
-  }
-
-  .comment-replies {
-    padding-left: 12px;
-    margin-left: 12px;
-  }
-
-  .comment-reply-form {
-    padding: 12px;
-    margin-left: 12px;
-  }
-
-  .comment-reply-info {
-    gap: 5px;
-  }
-}
-
-/* ---------- 520px ---------- */
-
-@media (max-width: 520px) {
-  .dashboard-stats {
-    grid-template-columns: 1fr;
-  }
-
-  .admin-sidebar {
-    width: 75px;
-    padding: 20px 10px;
-  }
-
-  .sidebar-brand {
-    justify-content: center;
-    padding: 5px 0 25px;
-  }
-
-  .sidebar-brand-text,
-  .sidebar-label,
-  .sidebar-link span,
-  .sidebar-user-info,
-  .sidebar-logout span {
-    display: none;
-  }
-
-  .sidebar-link,
-  .sidebar-logout {
-    justify-content: center;
-    padding: 13px 5px;
-  }
-
-  .sidebar-link i,
-  .sidebar-logout i {
-    width: auto;
-    font-size: 19px;
-  }
-
-  .sidebar-user {
-    justify-content: center;
-  }
-
-  .admin-page-header {
-    gap: 15px;
-  }
-
-  .admin-primary-button {
-    width: 100%;
-  }
-
-  .user-summary-card {
-    width: 100%;
-  }
-
-  .admin-table-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .admin-user-modal .modal-dialog {
-    margin: 12px;
-  }
-
-  .admin-user-modal .modal-body {
-    padding: 18px;
-  }
-}
-
-/* ---------- 480px ---------- */
-
-@media (max-width: 480px) {
-  .article-container {
-    padding: 17px;
-  }
-
-  .article-title {
-    font-size: 25px;
-  }
-
-  .article-meta {
-    gap: 8px;
-    font-size: 12px;
-  }
-
-  .comment-item {
-    gap: 10px;
-    padding: 15px;
-  }
-
-  .about-hero h1 {
-    font-size: 29px;
-  }
-
-  .about-hero p {
-    font-size: 14px;
-  }
-
-  .about-card {
-    padding: 20px;
-  }
-
-  .company-info-item {
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .company-info-item strong {
-    text-align: left;
-  }
-
-  .about-policy {
-    flex-direction: column;
-  }
-
-  .login-card {
-    padding: 28px 22px;
-  }
-
-  .login-heading h1 {
-    font-size: 23px;
-  }
-}

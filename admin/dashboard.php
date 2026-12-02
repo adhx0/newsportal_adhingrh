@@ -46,13 +46,19 @@ $totalKategori = $koneksi->query(
   "SELECT COUNT(*) FROM kategori"
 )->fetchColumn();
 
-// STATISTIK KHUSUS SUPER ADMIN
-if ($role === 'super_admin') {
+// STATISTIK ADMIN DAN SUPER ADMIN
+if (in_array($role, ['super_admin', 'admin'], true)) {
 
+  // Total komentar
   $totalKomentar = $koneksi->query(
     "SELECT COUNT(*) FROM komentar"
   )->fetchColumn();
+}
 
+// STATISTIK KHUSUS SUPER ADMIN
+if ($role === 'super_admin') {
+
+  // Total pengguna
   $totalUser = $koneksi->query(
     "SELECT COUNT(*) FROM users"
   )->fetchColumn();
@@ -110,7 +116,7 @@ include "sidebar.php";
       if ($role === 'super_admin') {
         echo 'Informasi keseluruhan data portal berita.';
       } elseif ($role === 'admin') {
-        echo 'Informasi data artikel dan kategori portal berita.';
+        echo 'Informasi data artikel, kategori, dan komentar portal berita.';
       } else {
         echo 'Informasi artikel yang kamu buat.';
       }
@@ -153,9 +159,9 @@ include "sidebar.php";
 
     </div>
 
-    <?php if ($role === 'super_admin'): ?>
+    <!-- TOTAL KOMENTAR -->
+    <?php if (in_array($role, ['super_admin', 'admin'], true)): ?>
 
-      <!-- TOTAL KOMENTAR -->
       <div class="dashboard-stat-card">
 
         <div class="stat-icon stat-icon-orange">
@@ -169,7 +175,11 @@ include "sidebar.php";
 
       </div>
 
-      <!-- TOTAL PENGGUNA -->
+    <?php endif; ?>
+
+    <!-- TOTAL PENGGUNA -->
+    <?php if ($role === 'super_admin'): ?>
+
       <div class="dashboard-stat-card">
 
         <div class="stat-icon stat-icon-green">
@@ -203,7 +213,7 @@ include "sidebar.php";
         if ($role === 'super_admin') {
           echo 'Gunakan menu navigasi untuk mengelola artikel, kategori, komentar, dan pengguna NewsPortal.';
         } elseif ($role === 'admin') {
-          echo 'Kelola artikel dan kategori untuk memastikan informasi yang ditampilkan di NewsPortal selalu terorganisir dan diperbarui.';
+          echo 'Kelola artikel, kategori, dan pantau komentar untuk memastikan informasi yang ditampilkan di NewsPortal selalu terorganisir dan diperbarui.';
         } else {
           echo 'Kamu dapat membuat, melihat, mengedit, dan menghapus artikel milikmu sendiri.';
         }
