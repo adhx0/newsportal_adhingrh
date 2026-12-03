@@ -40,7 +40,7 @@ NewsPortal menyediakan dua konfigurasi `.htaccess` untuk lingkungan yang berbeda
 
 **Keterangan file `.htaccess`:**
 
-- `.htaccess` digunakan untuk konfigurasi Laragon/localhost dengan `RewriteBase /newsportal/`.
+- `.htaccess` digunakan untuk konfigurasi localhost dengan `RewriteBase /newsportal/`.
 - `.htaccess-hosting` digunakan sebagai konfigurasi untuk web hosting dengan `RewriteBase /`.
 - Saat melakukan deployment ke hosting, gunakan konfigurasi `.htaccess-hosting` dan ubah menjadi `.htaccess` kemudian upload di folder /htdocs/.
 
