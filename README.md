@@ -38,15 +38,11 @@ NewsPortal menyediakan dua konfigurasi `.htaccess` untuk lingkungan yang berbeda
 | `.htaccess` | Laragon / localhost |
 | `.htaccess-hosting` | Web Hosting |
 
-Untuk menjalankan project di Laragon atau XAMPP, gunakan file `.htaccess` dengan konfigurasi:
+**Keterangan file `.htaccess`:**
 
-```apache
-RewriteBase /newsportal/
-```
-
-Pastikan file `.htaccess` berada di folder utama project, sejajar dengan `index.php`.
-
-Untuk penggunaan di web hosting, gunakan konfigurasi dari file `.htaccess-hosting`. Sesuaikan `RewriteBase` menjadi `/`, kemudian ubah nama file menjadi `.htaccess` saat mengunggah project ke hosting.
+- `.htaccess` digunakan untuk konfigurasi Laragon/localhost dengan `RewriteBase /newsportal/`.
+- `.htaccess-hosting` digunakan sebagai konfigurasi untuk web hosting dengan `RewriteBase /`.
+- Saat melakukan deployment ke hosting, gunakan konfigurasi `.htaccess-hosting` dan ubah menjadi `.htaccess` kemudian upload di folder /htdocs/.
 
 ### 4. Buat Database
 
@@ -134,6 +130,85 @@ http://localhost/newsportal/
 ```
 
 Aplikasi NewsPortal sekarang sudah dapat digunakan.
+
+## Struktur Folder
+
+Gambaran struktur project beserta fungsi setiap file:
+
+```text
+newsportal/
+│
+├── .htaccess                       # Konfigurasi URL rewriting, kompresi GZIP, dan browser caching (Laragon)
+├── .htaccess-hosting               # Konfigurasi .htaccess khusus web hosting
+├── buat_user.php                   # Membuat akun administrator pertama (hapus setelah dipakai)
+├── detail.php                      # Detail artikel, video, komentar, dan balasan
+├── index.php                       # Beranda: berita utama, terbaru, per kategori, dan pencarian
+├── kategori.php                    # Daftar kategori dan daftar artikel per kategori (pagination)
+├── README.md                       # Dokumentasi project
+├── tentang.php                     # Halaman profil NewsPortal, redaksi, dan kebijakan pemberitaan
+│
+├── admin/                          # Panel administrator (wajib login)
+│   ├── calendar.php                # Kalender popup yang tampil di dashboard
+│   ├── dashboard.php               # Ringkasan statistik (artikel, kategori, komentar, user)
+│   ├── footer.php                  # Footer admin, memuat Bootstrap JS dan CKEditor
+│   ├── hapus.php                   # Proses hapus pengguna
+│   ├── header.php                  # Header admin, memuat Bootstrap, ikon, font, dan CSS
+│   ├── logout.php                  # Mengakhiri session lalu kembali ke halaman login
+│   ├── reset-password.php          # Reset password pengguna oleh Super Admin
+│   ├── sidebar.php                 # Menu navigasi samping sesuai role
+│   ├── simpan.php                  # Proses tambah pengguna baru
+│   ├── ubah-password.php           # Ubah password akun yang sedang login
+│   ├── update.php                  # Proses edit data pengguna
+│   ├── user.php                    # Kelola pengguna (khusus Super Admin)
+│   │
+│   ├── artikel/
+│   │   ├── edit.php                # Form dan proses edit artikel
+│   │   ├── hapus.php               # Proses hapus artikel beserta file thumbnail
+│   │   ├── index.php               # Daftar artikel
+│   │   └── tambah.php              # Form dan proses tambah artikel + upload thumbnail
+│   │
+│   ├── kategori/
+│   │   ├── edit.php                # Form dan proses edit kategori
+│   │   ├── hapus.php               # Proses hapus kategori
+│   │   ├── index.php               # Daftar kategori berita
+│   │   └── tambah.php              # Form dan proses tambah kategori
+│   │
+│   └── komentar/
+│       ├── hapus.php               # Proses hapus komentar
+│       └── index.php               # Daftar komentar untuk dimoderasi
+│
+├── assets/
+│   ├── css/
+│   │   ├── dark-mode.css           # Styling untuk tampilan dark mode
+│   │   └── style.css               # Stylesheet utama halaman publik dan admin
+│   │
+│   ├── img/
+│   │   └── favicon.png             # Ikon website
+│   │
+│   └── js/
+│       └── theme.js                # Pengaturan tema dan dark mode
+│
+├── auth/
+│   └── login.php                   # Halaman dan proses login
+│
+├── config/
+│   ├── base_url.php                # Menentukan BASE_URL otomatis dari lokasi folder project
+│   └── koneksi.php                 # Koneksi database (PDO)
+│
+├── database/
+│   └── newsportal_db.sql           # File database untuk di-import ke phpMyAdmin
+│
+├── includes/                       # Bagian yang dipakai bersama oleh banyak halaman
+│   ├── auth.php                    # Pemeriksaan login dan role pengguna
+│   ├── footer.php                  # Footer halaman publik dan Bootstrap JS
+│   ├── header.php                  # Header halaman publik (meta, CSS, favicon)
+│   ├── helpers.php                 # Fungsi bantu: e(), assetUrl(), redirect(), waktu_lalu(), renderNewsCard(), dll.
+│   ├── media.php                   # Mengubah URL YouTube dan MP4 menjadi pemutar video
+│   ├── navbar.php                  # Navbar halaman publik dan kolom pencarian
+│   └── upload.php                  # Validasi, resize, simpan, dan hapus file thumbnail
+│
+└── uploads/                        # Thumbnail artikel (artikel_<kode-acak>.jpg/png/webp)
+```
 
 ## Catatan
 
