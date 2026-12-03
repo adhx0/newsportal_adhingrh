@@ -2,8 +2,9 @@
 
 NewsPortal adalah aplikasi portal berita berbasis PHP Native dan MySQL. Aplikasi ini menyediakan fitur pengelolaan artikel, kategori berita, komentar, serta dashboard administrator untuk mengelola konten website.
 
-## 🚀 Demo Website  
-👉 [NewsPortal - Live Website](http://newsportal.gt.tc/)
+## 🚀 Demo Website
+
+👉 [NewsPortal - Live Website](https://newsportal.gt.tc/)
 
 ## Fitur
 
@@ -14,12 +15,19 @@ NewsPortal adalah aplikasi portal berita berbasis PHP Native dan MySQL. Aplikasi
 - **Pencarian Berita** — Pencarian di beranda dan di dalam halaman kategori.
 - **Dashboard Admin** — Halaman khusus administrator untuk mengelola konten.
 - **Autentikasi** — Login dan pengelolaan hak akses pengguna.
+- **Dark Mode** — Mode gelap yang dapat diaktifkan secara manual pada halaman publik, login, dan administrator.
+- **URL Rewriting** — Menghilangkan ekstensi `.php` dari URL website menggunakan Apache mod_rewrite.
+- **Optimasi Website** — Kompresi GZIP/DEFLATE dan browser caching untuk meningkatkan performa website.
 
 ## Teknologi
 
 - PHP Native
-- MySQL
-- CSS Bootstrap
+- MySQL / MariaDB
+- HTML5
+- CSS3
+- Bootstrap 5
+- JavaScript
+- Apache Web Server
 
 ## Persyaratan
 
@@ -28,10 +36,11 @@ Pastikan perangkat sudah memiliki:
 - PHP 8.0 atau versi yang kompatibel dengan project.
 - MySQL 8+ atau MariaDB 10.2+.
 - Apache Web Server.
+- Modul Apache `mod_rewrite`.
 - Laragon atau XAMPP.
 - Browser web.
 
-## Instalasi
+## Instalasi Lokal
 
 ### 1. Clone Repository
 
@@ -43,7 +52,7 @@ git clone https://github.com/adhx0/newsportal_adhingrh.git
 
 Atau download repository dalam bentuk ZIP, kemudian ekstrak ke folder web server.
 
-Untuk pengguna Laragon, letakkan folder project di:
+Untuk pengguna Laragon:
 
 ```text
 C:\laragon\www\newsportal
@@ -62,7 +71,26 @@ Buka Laragon atau XAMPP, kemudian jalankan:
 - Apache
 - MySQL
 
-### 3. Buat Database
+Pastikan modul Apache `mod_rewrite` sudah aktif dan konfigurasi `AllowOverride All` sudah diterapkan pada document root.
+
+### 3. Konfigurasi .htaccess
+
+NewsPortal menyediakan dua konfigurasi `.htaccess` untuk lingkungan yang berbeda.
+
+| File | Penggunaan |
+|---|---|
+| `.htaccess` | Laragon / localhost |
+| `.htaccess-hosting` | Your Hosting |
+
+Untuk menjalankan project di Laragon, gunakan file `.htaccess` dengan konfigurasi:
+
+```apache
+RewriteBase /newsportal/
+```
+
+Pastikan file `.htaccess` berada di folder utama project, sejajar dengan `index.php`.
+
+### 4. Buat Database
 
 Buka phpMyAdmin melalui browser:
 
@@ -76,29 +104,26 @@ Buat database baru dengan nama:
 newsportal_db
 ```
 
-### 4. Import Database
+### 5. Import Database
 
-Di dalam repository terdapat file database:
+File database tersedia di:
 
 ```text
-newsportal.db
+database/newsportal_db.sql
 ```
-
-File tersebut berada di root folder project.
 
 Untuk mengimpor database:
 
 1. Buka phpMyAdmin.
 2. Pilih database `newsportal_db`.
 3. Buka tab **Import**.
-4. Pilih file `newsportal.db` dari root folder project.
+4. Pilih file `newsportal_db.sql`.
 5. Klik **Import** atau **Go**.
 6. Tunggu sampai proses import selesai.
 
 Setelah berhasil, tabel-tabel yang dibutuhkan aplikasi akan dibuat secara otomatis.
 
-
-### 5. Konfigurasi Koneksi Database
+### 6. Konfigurasi Koneksi Database
 
 Buka file:
 
@@ -106,11 +131,11 @@ Buka file:
 config/koneksi.php
 ```
 
-Sesuaikan konfigurasi database dengan pengaturan MySQL lokal:
+Sesuaikan konfigurasi database dengan pengaturan MySQL lokal.
+
+Contoh konfigurasi:
 
 ```php
-<?php
-
 $host = 'localhost';
 $port = '3306';
 $db   = 'newsportal_db';
@@ -120,11 +145,11 @@ $pass = '';
 
 Sesuaikan username dan password apabila konfigurasi MySQL di perangkat berbeda.
 
-**Catatan:** Gunakan konfigurasi koneksi yang sesuai dengan struktur file `config/koneksi.php` pada repository. Cukup ubah nilai variabel di atas, jangan mengganti seluruh isi file.
+**Catatan:** Gunakan konfigurasi koneksi yang sesuai dengan struktur file `config/koneksi.php` pada repository. Cukup sesuaikan nilai konfigurasi database, jangan mengganti seluruh isi file.
 
-### 6. Membuat Akun Administrator Pertama
+### 7. Membuat Akun Administrator Pertama
 
-Setelah database berhasil diimpor dan koneksi database sudah dikonfigurasi, buka alamat berikut melalui browser:
+Setelah database berhasil diimpor dan koneksi database sudah dikonfigurasi, buka alamat berikut:
 
 ```text
 http://localhost/newsportal/buat_user.php
@@ -135,14 +160,14 @@ File `buat_user.php` digunakan untuk membuat akun administrator pertama agar pen
 Setelah akun berhasil dibuat, buka halaman login:
 
 ```text
-http://localhost/newsportal/auth/login.php
+http://localhost/newsportal/auth/login
 ```
 
 Login menggunakan akun administrator yang telah dibuat.
 
-**Penting:** Jalankan `buat_user.php` hanya satu kali untuk membuat akun awal. Setelah berhasil, hapus file tersebut dari folder project untuk mencegah orang lain membuat akun administrator melalui file ini.
+**Penting:** Jalankan `buat_user.php` hanya satu kali untuk membuat akun awal. Setelah akun berhasil dibuat, hapus file tersebut dari folder project untuk mencegah orang lain membuat akun administrator melalui file ini.
 
-### 7. Jalankan NewsPortal
+### 8. Jalankan NewsPortal
 
 Buka alamat berikut:
 
@@ -152,84 +177,266 @@ http://localhost/newsportal/
 
 Aplikasi NewsPortal sekarang sudah dapat digunakan.
 
+## Deployment ke InfinityFree
+
+NewsPortal dapat di-deploy menggunakan layanan hosting InfinityFree.
+
+### 1. Upload File Project
+
+Masuk ke File Manager InfinityFree dan buka folder:
+
+```text
+htdocs/
+```
+
+Upload seluruh file dan folder project NewsPortal ke dalam `htdocs`.
+
+Pastikan struktur folder menjadi:
+
+```text
+htdocs/
+├── .htaccess
+├── index.php
+├── kategori.php
+├── detail.php
+├── tentang.php
+├── admin/
+├── assets/
+├── auth/
+├── config/
+├── database/
+├── includes/
+└── uploads/
+```
+
+Jangan mengunggah folder `newsportal` sebagai subfolder jika ingin menggunakan domain langsung tanpa tambahan `/newsportal/`.
+
+### 2. Konfigurasi .htaccess Hosting
+
+Gunakan file:
+
+```text
+.htaccess-hosting
+```
+
+Ganti nama file tersebut menjadi:
+
+```text
+.htaccess
+```
+
+Pastikan konfigurasi rewrite menggunakan:
+
+```apache
+RewriteBase /
+```
+
+Jangan menggunakan `RewriteBase /newsportal/` karena project berada langsung di dalam `htdocs`.
+
+Simpan file `.htaccess` di root `htdocs`.
+
+### 3. Buat Database Hosting
+
+Buka panel kontrol InfinityFree, kemudian masuk ke bagian MySQL Databases.
+
+Buat database baru dan catat informasi berikut:
+
+- Database Hostname
+- Database Name
+- Database Username
+- Database Password
+
+Informasi tersebut diperlukan untuk konfigurasi koneksi database.
+
+### 4. Import Database
+
+Buka phpMyAdmin melalui panel InfinityFree.
+
+Import file:
+
+```text
+database/newsportal_db.sql
+```
+
+Pastikan database yang dipilih sudah benar sebelum melakukan import.
+
+### 5. Konfigurasi Koneksi Database Hosting
+
+Buka file:
+
+```text
+config/koneksi.php
+```
+
+Sesuaikan konfigurasi dengan informasi database dari InfinityFree.
+
+Jangan menggunakan konfigurasi database lokal Laragon pada hosting.
+
+### 6. Konfigurasi BASE_URL
+
+Buka file:
+
+```text
+config/base_url.php
+```
+
+Pastikan URL dasar website mengarah ke domain hosting:
+
+```text
+https://newsportal.gt.tc
+```
+
+Jangan menambahkan `/newsportal` jika file project berada langsung di dalam `htdocs`.
+
+### 7. Pengujian Website
+
+Setelah seluruh konfigurasi selesai, lakukan pengujian melalui browser:
+
+```text
+https://newsportal.gt.tc/
+https://newsportal.gt.tc/kategori
+https://newsportal.gt.tc/tentang
+https://newsportal.gt.tc/auth/login
+```
+
+Pastikan halaman publik, login, dashboard administrator, upload gambar, komentar, dan fitur lainnya berjalan dengan normal.
+
+**Catatan:** Jangan mengunggah file `buat_user.php` ke hosting setelah akun administrator pertama berhasil dibuat.
+
+## URL Website
+
+NewsPortal menggunakan URL tanpa ekstensi `.php` melalui Apache mod_rewrite.
+
+| Halaman | URL |
+|---|---|
+| Beranda | `/` |
+| Kategori | `/kategori` |
+| Detail Artikel | `/detail?id=ID_ARTIKEL` |
+| Tentang | `/tentang` |
+| Login | `/auth/login` |
+| Dashboard | `/admin/dashboard` |
+
+File PHP asli tetap menggunakan ekstensi `.php`. Apache akan menangani pengalihan URL secara internal.
+
 ## Struktur Folder
 
-Gambaran struktur project beserta fungsi setiap file:
+Berikut gambaran struktur project beserta fungsi setiap file:
 
 ```text
 newsportal/
 │
-├── admin/                          # Panel administrator (wajib login)
+├── admin/
 │   ├── artikel/
-│   │   ├── index.php               # Daftar artikel (user hanya melihat artikel miliknya)
-│   │   ├── tambah.php              # Form dan proses tambah artikel + upload thumbnail
-│   │   ├── edit.php                # Form dan proses edit artikel
-│   │   └── hapus.php               # Proses hapus artikel beserta file thumbnail
+│   │   ├── index.php
+│   │   ├── tambah.php
+│   │   ├── edit.php
+│   │   └── hapus.php
 │   │
 │   ├── kategori/
-│   │   ├── index.php               # Daftar kategori berita
-│   │   ├── tambah.php              # Form dan proses tambah kategori
-│   │   ├── edit.php                # Form dan proses edit kategori
-│   │   └── hapus.php               # Proses hapus kategori
+│   │   ├── index.php
+│   │   ├── tambah.php
+│   │   ├── edit.php
+│   │   └── hapus.php
 │   │
 │   ├── komentar/
-│   │   ├── index.php               # Daftar komentar untuk dimoderasi
-│   │   └── hapus.php               # Proses hapus komentar (dengan token CSRF)
+│   │   ├── index.php
+│   │   └── hapus.php
 │   │
-│   ├── calendar.php                # Kalender popup yang tampil di dashboard
-│   ├── dashboard.php               # Ringkasan statistik (artikel, kategori, komentar, user)
-│   ├── footer.php                  # Footer admin, memuat Bootstrap JS dan CKEditor
-│   ├── header.php                  # Header admin, memuat Bootstrap, ikon, font, dan CSS
-│   ├── sidebar.php                 # Menu navigasi samping sesuai role
-│   ├── user.php                    # Kelola pengguna (khusus Super Admin)
-│   ├── simpan.php                  # Proses tambah pengguna baru
-│   ├── update.php                  # Proses edit data pengguna
-│   ├── hapus.php                   # Proses hapus pengguna
-│   ├── reset-password.php          # Reset password pengguna oleh Super Admin
-│   ├── ubah-password.php           # Ubah password akun yang sedang login
-│   └── logout.php                  # Mengakhiri session lalu kembali ke halaman login
+│   ├── calendar.php
+│   ├── dashboard.php
+│   ├── footer.php
+│   ├── hapus.php
+│   ├── header.php
+│   ├── logout.php
+│   ├── reset-password.php
+│   ├── sidebar.php
+│   ├── simpan.php
+│   ├── ubah-password.php
+│   ├── update.php
+│   └── user.php
 │
 ├── assets/
 │   ├── css/
-│   │   └── style.css               # Stylesheet utama halaman publik dan admin
-│   ├── js/                         # Folder untuk JavaScript tambahan
-│   └── img/
-│       └── favicon.png             # Ikon website
+│   │   ├── dark-mode.css
+│   │   └── style.css
+│   │
+│   ├── img/
+│   │   └── favicon.png
+│   │
+│   └── js/
+│       └── theme.js
 │
 ├── auth/
-│   └── login.php                   # Halaman dan proses login
+│   └── login.php
 │
 ├── config/
-│   ├── base_url.php                # Menentukan BASE_URL otomatis dari lokasi folder project
-│   └── koneksi.php                 # Koneksi database (PDO)
+│   ├── base_url.php
+│   └── koneksi.php
 │
 ├── database/
-│   └── newsportal.db               # File database untuk di-import ke phpMyAdmin
+│   └── newsportal_db.sql
 │
-├── includes/                       # Bagian yang dipakai bersama oleh banyak halaman
-│   ├── helpers.php                 # Fungsi bantu: e(), assetUrl(), redirect(), waktu_lalu(), renderNewsCard(), dll.
-│   ├── auth.php                    # wajibLogin(): cek login dan role pengguna
-│   ├── upload.php                  # Validasi, resize, simpan, dan hapus file thumbnail
-│   ├── media.php                   # Mengubah URL YouTube dan MP4 menjadi pemutar video
-│   ├── header.php                  # Header halaman publik (meta, CSS, favicon)
-│   ├── navbar.php                  # Navbar halaman publik dan kolom pencarian
-│   └── footer.php                  # Footer halaman publik dan Bootstrap JS
+├── includes/
+│   ├── auth.php
+│   ├── footer.php
+│   ├── header.php
+│   ├── helpers.php
+│   ├── media.php
+│   ├── navbar.php
+│   └── upload.php
 │
-├── uploads/                        # Thumbnail artikel (artikel_<kode-acak>.jpg/png/webp)
+├── uploads/
+│   └── artikel_<kode-acak>.jpg/png/webp
 │
-├── .htaccess                       # Kompresi gzip dan cache browser untuk aset statis
-├── buat_user.php                   # Membuat akun administrator pertama (hapus setelah dipakai)
-├── index.php                       # Beranda: berita utama, terbaru, per kategori, dan pencarian
-├── detail.php                      # Detail artikel, video, komentar, dan balasan
-├── kategori.php                    # Daftar kategori dan daftar artikel per kategori (pagination)
-├── tentang.php                     # Halaman profil NewsPortal, redaksi, dan kebijakan pemberitaan
-└── README.md                       # Dokumentasi project
+├── .htaccess
+├── .htaccess-hosting
+├── buat_user.php
+├── detail.php
+├── index.php
+├── kategori.php
+├── README.md
+└── tentang.php
 ```
 
-## Catatan
+### Keterangan Folder dan File
+
+| Folder / File | Fungsi |
+|---|---|
+| `admin/` | Panel administrator untuk mengelola konten dan pengguna |
+| `admin/artikel/` | Pengelolaan artikel berita |
+| `admin/kategori/` | Pengelolaan kategori berita |
+| `admin/komentar/` | Moderasi komentar |
+| `assets/css/` | Stylesheet utama dan dark mode |
+| `assets/js/` | JavaScript untuk pengaturan tema |
+| `assets/img/` | Gambar dan favicon website |
+| `auth/` | Autentikasi pengguna |
+| `config/` | Konfigurasi database dan URL |
+| `database/` | File SQL untuk instalasi database |
+| `includes/` | Komponen dan fungsi PHP yang digunakan bersama |
+| `uploads/` | Penyimpanan thumbnail artikel |
+| `.htaccess` | Konfigurasi Apache untuk localhost |
+| `.htaccess-hosting` | Konfigurasi Apache untuk InfinityFree |
+| `buat_user.php` | Membuat akun administrator pertama |
+| `index.php` | Beranda dan pencarian berita |
+| `detail.php` | Detail artikel, media, komentar, dan balasan |
+| `kategori.php` | Halaman kategori dan daftar artikel |
+| `tentang.php` | Halaman informasi NewsPortal |
+
+## Catatan Penting
 
 - Pastikan database berhasil diimpor sebelum menjalankan aplikasi.
 - Pastikan konfigurasi koneksi database sudah benar.
-- Pastikan folder `uploads` memiliki izin tulis jika aplikasi digunakan untuk mengunggah gambar.
-- Hapus `buat_user.php` setelah akun administrator pertama berhasil dibuat.
+- Pastikan folder `uploads` memiliki izin tulis untuk proses upload gambar.
+- Pastikan Apache `mod_rewrite` aktif.
+- Gunakan file `.htaccess` sesuai lingkungan yang digunakan.
 - Jangan mengunggah konfigurasi database yang berisi password server produksi ke repository publik.
+- Hapus `buat_user.php` setelah akun administrator pertama berhasil dibuat.
+- Lakukan backup database dan file project secara berkala.
+
+---
+
+**Developer:** Adhi Nugroho
+
+**Repository:** [github.com/adhx0/newsportal_adhingrh](https://github.com/adhx0/newsportal_adhingrh)
+
+**Live Website:** [newsportal.gt.tc](https://newsportal.gt.tc/)
