@@ -35,7 +35,7 @@ NewsPortal menyediakan dua konfigurasi `.htaccess` untuk lingkungan yang berbeda
 
 | **File** | **Penggunaan** |
 |---|---|
-| `.htaccess` | Laragon / localhost |
+| `.htaccess` |  localhost |
 | `.htaccess-hosting` | Web Hosting |
 
 **Keterangan file `.htaccess`:**
@@ -138,7 +138,7 @@ Gambaran struktur project beserta fungsi setiap file:
 ```text
 newsportal/
 │
-├── .htaccess                       # Konfigurasi URL rewriting, kompresi GZIP, dan browser caching (Laragon)
+├── .htaccess                       # Konfigurasi URL rewriting, kompresi GZIP, dan browser caching
 ├── .htaccess-hosting               # Konfigurasi .htaccess khusus web hosting
 ├── buat_user.php                   # Membuat akun administrator pertama (hapus setelah dipakai)
 ├── detail.php                      # Detail artikel, video, komentar, dan balasan
