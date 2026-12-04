@@ -5,7 +5,7 @@ require_once __DIR__ . '/../../config/base_url.php';
 
 // VALIDASI LOGIN
 if (!isset($_SESSION['role'])) {
-  header("Location: " . BASE_URL . "/auth/login.php");
+  header("Location: " . BASE_URL . "/auth/login");
   exit;
 }
 
@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       ':nama_kategori' => $nama
     ]);
 
-    header("Location: index.php?pesan=tambah");
+    header("Location: " . BASE_URL . "/admin/kategori/index?pesan=tambah");
     exit;
   } catch (PDOException $e) {
 
@@ -96,7 +96,7 @@ include "../sidebar.php";
       <p>Tambahkan kategori baru untuk mengelompokkan artikel.</p>
     </div>
 
-    <a href="index.php" class="admin-secondary-button">
+    <a href="<?= BASE_URL ?>/admin/kategori/index" class="admin-secondary-button">
       <i class="bi bi-arrow-left"></i>
       Kembali
     </a>
@@ -162,7 +162,7 @@ include "../sidebar.php";
           </button>
 
           <a
-            href="index.php"
+            href="<?= BASE_URL ?>/admin/kategori/index"
             class="admin-secondary-button">
 
             Batal

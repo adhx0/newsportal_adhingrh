@@ -160,7 +160,7 @@ include "../sidebar.php";
                   <div class="user-action-buttons">
 
                     <form
-                      action="hapus.php"
+                      action="<?= BASE_URL ?>/admin/komentar/hapus"
                       method="POST"
                       onsubmit="return confirm('Yakin ingin menghapus komentar ini?');">
 

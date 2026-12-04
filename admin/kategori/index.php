@@ -5,7 +5,7 @@ require_once __DIR__ . '/../../config/base_url.php';
 
 // VALIDASI LOGIN
 if (!isset($_SESSION['role'])) {
-  header("Location: " . BASE_URL . "/auth/login.php");
+  header("Location: " . BASE_URL . "/auth/login");
   exit;
 }
 
@@ -24,8 +24,8 @@ function e($value)
 // AMBIL DATA KATEGORI
 $query = $koneksi->query(
   "SELECT id, nama_kategori
-     FROM kategori
-     ORDER BY id DESC"
+    FROM kategori
+    ORDER BY id DESC"
 );
 
 $kategori = $query->fetchAll(PDO::FETCH_ASSOC);
@@ -46,7 +46,7 @@ include "../sidebar.php";
       <p>Kelola kategori untuk mengelompokkan artikel NewsPortal.</p>
     </div>
 
-    <a href="tambah.php" class="admin-primary-button">
+    <a href="<?= BASE_URL ?>/admin/kategori/tambah" class="admin-primary-button">
       <i class="bi bi-plus-lg"></i>
       Tambah Kategori
     </a>
@@ -121,7 +121,7 @@ include "../sidebar.php";
 
                     <!-- EDIT KATEGORI -->
                     <a
-                      href="edit.php?id=<?= (int)$row['id']; ?>"
+                      href="<?= BASE_URL ?>/admin/kategori/edit?id=<?= (int)$row['id']; ?>"
                       class="user-action-button action-edit"
                       title="Edit kategori">
 
@@ -130,7 +130,7 @@ include "../sidebar.php";
 
                     <!-- HAPUS KATEGORI -->
                     <form
-                      action="hapus.php"
+                      action="<?= BASE_URL ?>/admin/kategori/hapus"
                       method="POST"
                       onsubmit="return confirm('Yakin ingin menghapus kategori ini?');">
 

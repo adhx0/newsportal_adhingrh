@@ -15,7 +15,7 @@ if (isset($_SESSION['id'], $_SESSION['role'])) {
       true
     )
   ) {
-    header("Location: " . BASE_URL . "/admin/dashboard.php");
+    header("Location: " . BASE_URL . "/admin/dashboard");
     exit;
   } else {
     // Session dengan role tidak valid
@@ -231,7 +231,7 @@ if (isset($_POST['login'])) {
 
       <div class="login-back">
 
-        <a href="<?= BASE_URL ?>/index.php">
+        <a href="<?= BASE_URL ?>/">
           <i class="bi bi-arrow-left"></i>
           Kembali ke Beranda
         </a>

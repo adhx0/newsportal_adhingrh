@@ -6,14 +6,14 @@ require_once __DIR__ . '/../../config/base_url.php';
 
 // VALIDASI LOGIN
 if (!isset($_SESSION['role'])) {
-  header("Location: " . BASE_URL . "/auth/login.php");
+  header("Location: " . BASE_URL . "/auth/login");
   exit;
 }
 
 require_once __DIR__ . '/../../config/koneksi.php';
 
 // URL HALAMAN KATEGORI
-$kategoriUrl = BASE_URL . '/admin/kategori/index.php';
+$kategoriUrl = BASE_URL . '/admin/kategori/index';
 
 // HANYA MENERIMA REQUEST POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

@@ -172,7 +172,7 @@ if (
 
   $_SESSION['detail_flash'] = ['pesan' => $pesan, 'berhasil' => $berhasil];
 
-  redirect('/detail.php', ['id' => $id], 303);
+  redirect('/detail', ['id' => $id], 303);
 }
 
 // Ambil pesan flash lalu segera lepas kunci session.
@@ -224,7 +224,7 @@ include __DIR__ . '/includes/navbar.php';
 
   <!-- Breadcrumb -->
   <div class="breadcrumb-news">
-    <a href="<?= BASE_URL ?>/index.php">Beranda</a>
+    <a href="<?= BASE_URL ?>/">Beranda</a>
     <span>/</span>
     <span>Detail Berita</span>
   </div>
@@ -262,7 +262,7 @@ include __DIR__ . '/includes/navbar.php';
     </div>
 
     <div class="article-footer">
-      <a href="<?= BASE_URL ?>/index.php" class="back-link">
+      <a href="<?= BASE_URL ?>/" class="back-link">
         <i class="bi bi-arrow-left"></i>
         Kembali ke Beranda
       </a>

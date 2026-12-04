@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       ':user_id'     => $userId,
     ]);
 
-    redirect('/admin/artikel/index.php', ['pesan' => 'tambah']);
+    redirect('/admin/artikel/index', ['pesan' => 'tambah']);
   } catch (Throwable $error) {
 
     error_log('Gagal menambahkan artikel: ' . $error->getMessage());
@@ -88,7 +88,7 @@ include "../sidebar.php";
       <p>Buat dan publikasikan artikel baru di NewsPortal.</p>
     </div>
 
-    <a href="index.php" class="admin-secondary-button">
+    <a href="<?= BASE_URL ?>/admin/artikel/index" class="admin-secondary-button">
       <i class="bi bi-arrow-left"></i>
       Kembali
     </a>
@@ -209,7 +209,7 @@ include "../sidebar.php";
             Simpan Artikel
           </button>
 
-          <a href="index.php" class="admin-secondary-button">
+          <a href="<?= BASE_URL ?>/admin/artikel/index" class="admin-secondary-button">
             Batal
           </a>
 

@@ -1,3 +1,4 @@
+
 <?php
 
 require_once __DIR__ . '/../../includes/auth.php';
@@ -6,7 +7,7 @@ require_once __DIR__ . '/../../config/koneksi.php';
 
 wajibLogin();
 
-const URL_DAFTAR_ARTIKEL = '/admin/artikel/index.php';
+const URL_DAFTAR_ARTIKEL = '/admin/artikel/index';
 
 // Hanya menerima request POST.
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

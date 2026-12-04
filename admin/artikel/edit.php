@@ -6,7 +6,7 @@ require_once __DIR__ . '/../../config/koneksi.php';
 
 wajibLogin();
 
-const URL_DAFTAR_ARTIKEL = '/admin/artikel/index.php';
+const URL_DAFTAR_ARTIKEL = '/admin/artikel/index';
 
 $folderUpload = __DIR__ . '/../../uploads/';
 
@@ -124,7 +124,7 @@ include "../sidebar.php";
       <p>Perbarui informasi dan konten artikel NewsPortal.</p>
     </div>
 
-    <a href="index.php" class="admin-secondary-button">
+    <a href="<?= BASE_URL ?>/admin/artikel/index" class="admin-secondary-button">
       <i class="bi bi-arrow-left"></i>
       Kembali
     </a>
@@ -268,7 +268,7 @@ include "../sidebar.php";
             Simpan Perubahan
           </button>
 
-          <a href="index.php" class="admin-secondary-button">
+          <a href="<?= BASE_URL ?>/admin/artikel/index" class="admin-secondary-button">
             Batal
           </a>
 

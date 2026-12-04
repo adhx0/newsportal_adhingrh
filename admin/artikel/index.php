@@ -43,7 +43,7 @@ include "../sidebar.php";
       </p>
     </div>
 
-    <a href="tambah.php" class="admin-primary-button">
+    <a href="<?= BASE_URL ?>/admin/artikel/tambah" class="admin-primary-button">
       <i class="bi bi-plus-lg"></i>
       Tambah Artikel
     </a>
@@ -165,7 +165,7 @@ include "../sidebar.php";
 
                     <!-- EDIT ARTIKEL -->
                     <a
-                      href="edit.php?id=<?= (int)$row['id']; ?>"
+                      href="<?= BASE_URL ?>/admin/artikel/edit?id=<?= (int)$row['id']; ?>"
                       class="user-action-button action-edit"
                       title="Edit artikel">
 
@@ -174,7 +174,7 @@ include "../sidebar.php";
 
                     <!-- HAPUS ARTIKEL -->
                     <form
-                      action="hapus.php"
+                      action="<?= BASE_URL ?>/admin/artikel/hapus"
                       method="POST"
                       onsubmit="return confirm('Yakin ingin menghapus artikel ini?');">
 
@@ -215,7 +215,7 @@ include "../sidebar.php";
                       : 'Belum ada artikel yang tersimpan. Silakan tambahkan artikel baru.'; ?>
                   </p>
 
-                  <a href="tambah.php" class="admin-primary-button">
+                  <a href="<?= BASE_URL ?>/admin/artikel/tambah" class="admin-primary-button">
                     <i class="bi bi-plus-lg"></i>
                     Tambah Artikel
                   </a>

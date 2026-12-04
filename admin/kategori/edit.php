@@ -5,7 +5,7 @@ require_once __DIR__ . '/../../config/base_url.php';
 
 // VALIDASI LOGIN
 if (!isset($_SESSION['role'])) {
-  header("Location: " . BASE_URL . "/auth/login.php");
+  header("Location: " . BASE_URL . "/auth/login");
   exit;
 }
 
@@ -22,7 +22,7 @@ function e($value)
 }
 
 // URL HALAMAN KATEGORI
-$kategoriUrl = BASE_URL . '/admin/kategori/index.php';
+$kategoriUrl = BASE_URL . '/admin/kategori/index';
 
 // VALIDASI ID KATEGORI
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
@@ -129,7 +129,7 @@ include "../sidebar.php";
       <p>Perbarui informasi kategori NewsPortal.</p>
     </div>
 
-    <a href="index.php" class="admin-secondary-button">
+    <a href="<?= $kategoriUrl; ?>" class="admin-secondary-button">
       <i class="bi bi-arrow-left"></i>
       Kembali
     </a>
@@ -195,7 +195,7 @@ include "../sidebar.php";
           </button>
 
           <a
-            href="index.php"
+            href="<?= $kategoriUrl; ?>"
             class="admin-secondary-button">
 
             Batal

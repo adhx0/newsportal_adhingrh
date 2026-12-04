@@ -11,7 +11,7 @@ $isAdmin = $role === 'admin';
 $isUser = $role === 'user';
 
 // URL Dashboard untuk semua role
-$dashboardUrl = BASE_URL . '/admin/dashboard.php';
+$dashboardUrl = BASE_URL . '/admin/dashboard';
 
 // Status menu Dashboard
 $dashboardActive = $currentPage === 'dashboard.php';
@@ -65,7 +65,7 @@ if ($isSuperAdmin) {
         <!-- KELOLA USER -->
         <?php if ($isSuperAdmin) : ?>
           <li class="nav-item">
-            <a href="<?= BASE_URL ?>/admin/user.php"
+            <a href="<?= BASE_URL ?>/admin/user"
               class="sidebar-link <?= $currentPage === 'user.php' ? 'active' : ''; ?>">
 
               <i class="bi bi-people"></i>
@@ -77,7 +77,7 @@ if ($isSuperAdmin) {
         <!-- KATEGORI -->
         <?php if ($isSuperAdmin || $isAdmin) : ?>
           <li class="nav-item">
-            <a href="<?= BASE_URL ?>/admin/kategori/index.php"
+            <a href="<?= BASE_URL ?>/admin/kategori/index"
               class="sidebar-link <?= strpos($currentPath, '/kategori/') !== false ? 'active' : ''; ?>">
 
               <i class="bi bi-folder"></i>
@@ -88,7 +88,7 @@ if ($isSuperAdmin) {
 
         <!-- ARTIKEL -->
         <li class="nav-item">
-          <a href="<?= BASE_URL ?>/admin/artikel/index.php"
+          <a href="<?= BASE_URL ?>/admin/artikel/index"
             class="sidebar-link <?= strpos($currentPath, '/artikel/') !== false ? 'active' : ''; ?>">
 
             <i class="bi bi-file-earmark-text"></i>
@@ -99,7 +99,7 @@ if ($isSuperAdmin) {
         <!-- KELOLA KOMENTAR -->
         <?php if ($isSuperAdmin || $isAdmin) : ?>
           <li class="nav-item">
-            <a href="<?= BASE_URL ?>/admin/komentar/index.php"
+            <a href="<?= BASE_URL ?>/admin/komentar/index"
               class="sidebar-link <?= strpos($currentPath, '/komentar/') !== false ? 'active' : ''; ?>">
 
               <i class="bi bi-chat-left-text"></i>
@@ -110,7 +110,7 @@ if ($isSuperAdmin) {
 
         <!-- UBAH PASSWORD -->
         <li class="nav-item">
-          <a href="<?= BASE_URL ?>/admin/ubah-password.php"
+          <a href="<?= BASE_URL ?>/admin/ubah-password"
             class="sidebar-link <?= $currentPage === 'ubah-password.php' ? 'active' : ''; ?>">
 
             <i class="bi bi-key"></i>
@@ -140,7 +140,7 @@ if ($isSuperAdmin) {
         </div>
       </div>
 
-      <a href="<?= BASE_URL ?>/admin/logout.php" class="sidebar-logout">
+      <a href="<?= BASE_URL ?>/admin/logout" class="sidebar-logout">
         <i class="bi bi-box-arrow-right"></i>
         <span>Logout</span>
       </a>

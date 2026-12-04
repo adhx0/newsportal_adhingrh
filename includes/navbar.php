@@ -9,7 +9,7 @@ $searchTerbuka = $kataKunci !== '';
 <nav class="navbar navbar-expand-lg navbar-light main-navbar sticky-top">
   <div class="container">
 
-    <a class="navbar-brand" href="<?= BASE_URL ?>/index.php">
+    <a class="navbar-brand" href="<?= BASE_URL ?>/">
       <span class="brand-icon">N</span>
       <span>NEWS PORTAL</span>
     </a>
@@ -31,7 +31,7 @@ $searchTerbuka = $kataKunci !== '';
         <li class="nav-item">
           <a
             class="nav-link <?= $halamanAktif === 'index.php' ? 'active' : ''; ?>"
-            href="<?= BASE_URL ?>/index.php">
+            href="<?= BASE_URL ?>/">
             Home
           </a>
         </li>
@@ -39,7 +39,7 @@ $searchTerbuka = $kataKunci !== '';
         <li class="nav-item">
           <a
             class="nav-link <?= $halamanAktif === 'kategori.php' ? 'active' : ''; ?>"
-            href="<?= BASE_URL ?>/kategori.php">
+            href="<?= BASE_URL ?>/kategori">
             Kategori
           </a>
         </li>
@@ -47,7 +47,7 @@ $searchTerbuka = $kataKunci !== '';
         <li class="nav-item">
           <a
             class="nav-link <?= $halamanAktif === 'tentang.php' ? 'active' : ''; ?>"
-            href="<?= BASE_URL ?>/tentang.php">
+            href="<?= BASE_URL ?>/tentang">
             Tentang
           </a>
         </li>
@@ -71,7 +71,7 @@ $searchTerbuka = $kataKunci !== '';
             id="navbarSearch">
 
             <form
-              action="<?= BASE_URL ?>/index.php"
+              action="<?= BASE_URL ?>/"
               method="GET"
               class="navbar-search-form">
 
@@ -99,7 +99,7 @@ $searchTerbuka = $kataKunci !== '';
         <li class="nav-item">
           <a
             class="nav-link"
-            href="<?= BASE_URL ?>/auth/login.php">
+            href="<?= BASE_URL ?>/auth/login">
             Login
           </a>
         </li>
